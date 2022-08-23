@@ -83,5 +83,6 @@ There are currently no supported ways of normalizing a 4D vector, as it is not u
 ***
 
 ### See Also:
-[Matrix Math](https://github.com/sagitbolat/skyengine_sdl/wiki/Math::Matrices)
+* [Math::Matrices](https://github.com/sagitbolat/skyengine_sdl/wiki/Math::Matrices) for matrix transformations.
+* [Math::Quaternions](https://github.com/sagitbolat/skyengine_sdl/wiki/Math::Quaternions) for quaternion rotations.
 
