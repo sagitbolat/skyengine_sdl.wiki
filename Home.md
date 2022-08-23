@@ -3,8 +3,7 @@
 ## Documentation:
 
 ### Maths:
-
-Vector math (positions)
+[Vector math (positions)](https://github.com/sagitbolat/skyengine_sdl/wiki/Math::Vectors)
 
 Matrix math (transformations)
 
