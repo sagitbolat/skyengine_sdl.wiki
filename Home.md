@@ -3,6 +3,6 @@
 ## Documentation:
 
 ### Maths:
-* Vector math (positions)
-* Matrix math (transformations)
-* Quaternions (rotations)
+Vector math (positions)
+Matrix math (transformations)
+Quaternions (rotations)
