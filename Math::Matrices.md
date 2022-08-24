@@ -36,7 +36,7 @@ Matrix4x4 Translate(...) | Matrix4x4 A, Vector3D transform | Returns a transform
 Matrix4x4 Scale(...) | Matrix4x4 A, Vector3D transform | Returns a transformation matrix that represents a scaling by the values of a vector.
 Matrix4x4 Rotate(...) | Matrix4x4 A, Vector3D transform | Returns a transformation matrix that represents a rotation by the values of a vector. **Not recommended for use, instead look at [Quaternions](https://github.com/sagitbolat/skyengine_sdl/wiki/Math::Quaternions).**
 
-## Applying Transformations
+## Applying Transformations using Transform Function:
 
 Once you have a transformation matrix that represents any number of atomic transformations, you can apply that matrix to a Vector3D.
 
@@ -45,3 +45,31 @@ In order to do that, first convert your Vector3D into a vector4D whose xyz compo
 Function Signature | Parameters | Output
 ---|---|---
 Vector4D Transform(...) | Vector4D v, Matrix4x4 T | Returns a transformed version of vector 'v'.
+
+## Applying Transformations Using Vector-Matrix Multiplication:
+
+If you have a Vector3D and a transformation matrix, you can directly transform said vector by multiplying it with the transform matrix. Note that the multiplication is **not commutative**.
+
+Note that multiplying a Vector4D by a transformation matrix will have the same result as calling the Transform(...) function.
+Operator | Operand 1 | Operand 2 | Output
+---|---|---|---
+* | Vector3D | Matrix4x4 | Returns a Vector3D that is transformed by the matrix. **This is the preferred way of obtaining a transformed vector**.
+* | Vector4D | Matrix4x4 | Returns a Vector4D that is transformed by the matrix. To get the Vector3D simply access the xyz component of the 4D vector (ignore the w component).
+
+
+## Code examples of applying transformations
+
+**Translation**
+```
+Vector3D translation_vector = Vec3(1, 0, 0);    // This represents a translation in the positive direction along the x axis.
+
+Vector3D vector = Vec3(0, 2, 0);                // This is the point to be translated.
+
+Matrix4X4 T = Identity();                       // The transform matrix. The identity matrix represents no transformation.
+
+
+T = Translate(T, translation_vector);   // The matrix T is now a translation matrix that moves a point 1 step in the positive direction along the x axis.
+
+
+vector = vector * T;     // vector is now translated by the transformation vector. It is now {1, 2, 0}.
+```
