@@ -11,7 +11,7 @@
 
 **Note: Sky engine source becomes a part of your game source. This means that you need to recompile the engine every time you need to recompile your game.**
 
-## Using the engine:
+## Engine Basics:
 
 ### Your first file:
 
@@ -28,13 +28,13 @@ static void SkyInit() {
 
 // Start runs during the first iteration of the game loop. 
 // Use this to initialize any in-game systems.
-static void Start(GameState* game_state) {
+static void Start(GameState* game_state, KeyboardState* keyboard_state) {
     return;
 }
 
 // Update runs during every game loop iteration.
 // Treat this as the body of your game loop.
-static void Update(GameState* game_state) {
+static void Update(GameState* game_state, KeyboardState* keyboard_state) {
     return;
 }
 ```
@@ -71,7 +71,7 @@ static void Start(GameState* game_state) {
 * For now, you can only do that with the `DrawRectangle` function.
 * The following code will draw a red rectangle with its top-left corner at [100, 100] of width 200 and height 200.
 ```
-static void Start(GameState* game_state) {
+static void Start(GameState* game_state, KeyboardState* keyboard_state) {
     uint8_t red = 255;
     uint8_t green = 0;
     uint8_t blue = 0;
@@ -95,6 +95,33 @@ Your root directory should contain a `build.bat` file. You can run it from the c
 ```./build.bat example```
 
 This will create a `build` folder in your root directory, compile your project into `example.exe` in that folder, then automatically run the project.
+
+
+### Reading Input (KeyboardState):
+
+The current implementation of the engine uses the `KeyboardState` struct to track all keyboard inputs. The struct has two members: `state` and `prev_state`.
+
+#### KeyboardState::state
+This is an unsigned 64-bit integer (uint64). Each bit of this integer corresponds to a key state. To check if a key is pressed, you can bit-wise and the state with a Key Macro. Below is an example of checking if the spacebar key is pressed:
+```
+static void Update(GameState* game_state, KeyboardState* keyboard_state){
+    if (keyboard_state->state & KEY_STATE_SPACE) {
+        // Do stuff if the spacebar is down this frame.
+    }
+}
+```
+
+#### KeyboardState::prev_state
+This is simply a copy of the `state` member but from the previous frame. As such, it is also an unsigned 64-bit integer. Although it is not very useful by itself, it can be used in conjunction with the `state` member to check if a key has just been pressed during this frame. This is useful if you want to prevent repeated actions from a key that is held down. An example of this is below:
+```
+static void Update(GameState* game_state, KeyboardState* keyboard_state){
+    if ( (keyboard_state->state & KEY_STATE_SPACE) && !(keyboard_state->prev_state & KEY_STATE_SPACE) ) {
+        // Do stuff if the spacebar is down this frame, but not the previous frame.
+    }
+}
+```
+
+
 
 ## Documentation:
 
