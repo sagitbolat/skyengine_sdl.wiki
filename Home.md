@@ -94,8 +94,7 @@ Your root directory should contain a `build.bat` file. You can run it from the c
 
 ```./build.bat example```
 
-This will create a `build` folder in your root directory, compile your project into `example.exe` in that folder, then run the project.
-
+This will create a `build` folder in your root directory, compile your project into `example.exe` in that folder, then automatically run the project.
 
 ## Documentation:
 
