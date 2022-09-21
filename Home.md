@@ -96,20 +96,16 @@ The current implementation of the engine uses the `KeyboardState` struct to trac
 #### KeyboardState::state
 This is an unsigned 64-bit integer (uint64). Each bit of this integer corresponds to a key state. To check if a key is pressed, you can bitwise AND the state with a Key Macro. Below is an example of checking if the spacebar key is pressed:
 ```
-static void Update(GameState* game_state, KeyboardState* keyboard_state){
-    if (keyboard_state->state & KEY_STATE_SPACE) {
-        // Do stuff if the spacebar is down this frame.
-    }
+if (keyboard_state->state & KEY_STATE_SPACE) {
+    // Do stuff if the spacebar is down this frame.
 }
 ```
 
 #### KeyboardState::prev_state
 This is simply a copy of the `state` member but from the previous frame. As such, it is also an unsigned 64-bit integer. Although it is not very useful by itself, it can be used in conjunction with the `state` member to check if a key has just been pressed during this frame. This is useful if you want to prevent repeated actions from a key that is held down. An example of this is below:
 ```
-static void Update(GameState* game_state, KeyboardState* keyboard_state){
-    if ( (keyboard_state->state & KEY_STATE_SPACE) && !(keyboard_state->prev_state & KEY_STATE_SPACE) ) {
-        // Do stuff if the spacebar is down this frame, but not the previous frame.
-    }
+if ( (keyboard_state->state & KEY_STATE_SPACE) && !(keyboard_state->prev_state & KEY_STATE_SPACE) ) {
+    // Do stuff if the spacebar is down this frame, but not the previous frame.
 }
 ```
 
