@@ -88,6 +88,17 @@ static void Start(GameState* game_state) {
 
 **More ways of drawing to screen will be introduced in later versions.**
 
+## Compiling and Running:
+
+Your root directory should contain a `build.bat` file. You can run it from the command-line, providing the name of your .cpp file as the command line argument. The command below will compile and run a project written in `example.cpp`.
+
+```./build.bat example```
+
+This will create a `build` folder in your root directory, compile your project into `example.exe` in that folder, then run the project.
+
+
+## Documentation:
+
 ### Maths:
 [Vector math (positions)](https://github.com/sagitbolat/skyengine_sdl/wiki/Math::Vectors)
 
