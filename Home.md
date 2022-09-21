@@ -102,7 +102,7 @@ This will create a `build` folder in your root directory, compile your project i
 The current implementation of the engine uses the `KeyboardState` struct to track all keyboard inputs. The struct has two members: `state` and `prev_state`.
 
 #### KeyboardState::state
-This is an unsigned 64-bit integer (uint64). Each bit of this integer corresponds to a key state. To check if a key is pressed, you can bit-wise and the state with a Key Macro. Below is an example of checking if the spacebar key is pressed:
+This is an unsigned 64-bit integer (uint64). Each bit of this integer corresponds to a key state. To check if a key is pressed, you can bitwise AND the state with a Key Macro. Below is an example of checking if the spacebar key is pressed:
 ```
 static void Update(GameState* game_state, KeyboardState* keyboard_state){
     if (keyboard_state->state & KEY_STATE_SPACE) {
@@ -120,6 +120,16 @@ static void Update(GameState* game_state, KeyboardState* keyboard_state){
     }
 }
 ```
+
+#### Writing to KeyboardState:
+
+You can also write to the `state` or `prev_state` members using the bitwise OR operator:
+```
+keyboard_state->state |= KEY_STATE_W;
+```
+However, since the `prev_state` member gets set to the `state` member's value at the start of a frame, any Key State you write to it will be lost at the start of the next frame. However, writing to the `state` member will carry over to the `prev_state` member on the next frame. 
+
+Setting KeyboardState directly is not recommended, as it can lead to strange (but expected) behavior. However it is mentioned here for the sake of completeness.
 
 
 
