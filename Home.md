@@ -1,14 +1,22 @@
-# Welcome to the Sky Engine wiki!
+# Getting Started
 
-## Documentation:
+## Dependencies:
+* Make sure you have a working version of SDL2. You can get it at [the SDL repository.](https://github.com/libsdl-org/SDL/releases/tag/release-2.24.0). The installation guide for it can be found in the [SDL installation guide](https://wiki.libsdl.org/Installation).
+* If you would like to use the engine's default build workflow, you will also need to have a working version of the GCC compiler for C++.
 
-### Getting Started:
+## Installation:
+1. Download the sourcecode of the engine. 
+2. Extract it into a folder that you want your project to be. 
+3. That's it! You are done!
 
-#### Creating your first file:
+**Note: Sky engine source becomes a part of your game source. This means that you need to recompile the engine every time you need to recompile your game.**
 
-##### Create a `.cpp` file in the same directory as the engine source. Name it whatever you want.
+## Using the engine:
 
-##### Paste the following:
+### Your first file:
+
+1. Create a `.cpp` file in the same directory as the engine source. Name it whatever you want.
+2. Paste the following:
 ```
 #include "SDL_sky.cpp"
 
@@ -33,7 +41,7 @@ static void Update(GameState* game_state) {
 
 Note that all methods can be left empty with no issues.
 
-##### GameState
+### What is GameState?
 
 `GameState` is a struct that contains a void pointer to the game memory. It is advised that you define your own struct that contains useful information that you need for your game to run, and that needs to persist between frames. You can initialize that memory in the `Start` function.
 
@@ -57,7 +65,28 @@ static void Start(GameState* game_state) {
 }
 ```
 
+### Drawing to the screen:
 
+* Sky engine allows drawing pixels directly to the graphics buffer. 
+* For now, you can only do that with the `DrawRectangle` function.
+* The following code will draw a red rectangle with its top-left corner at [100, 100] of width 200 and height 200.
+```
+static void Start(GameState* game_state) {
+    uint8_t red = 255;
+    uint8_t green = 0;
+    uint8_t blue = 0;
+
+    int x = 100;
+    int y = 100;
+    int w = 200;
+    int h = 100;
+
+    DrawRectangle(red, green, blue, x, y, x+w, x+y);
+    return;
+}
+```
+
+**More ways of drawing to screen will be introduced in later versions.**
 
 ### Maths:
 [Vector math (positions)](https://github.com/sagitbolat/skyengine_sdl/wiki/Math::Vectors)
