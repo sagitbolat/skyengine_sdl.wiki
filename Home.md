@@ -128,6 +128,7 @@ Your root directory should contain a `build.bat` file. You can run it from the c
 
 This will create a `build` folder in your root directory, compile your project into `example.exe` in that folder, then automatically run the project.
 
+Note: For Linux, the build file you will run is `build.sh`. All other steps are identical to the Windows process. The output file will not have a file extension.
 
 ## Documentation:
 
