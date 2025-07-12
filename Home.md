@@ -13,57 +13,65 @@
 
 ## Engine Basics:
 
-### Your first file:
+### Project Setup:
 
-1. Create a `.cpp` file in the same directory as the engine source. Name it whatever you want.
-2. Paste the following:
+From the root directory, run `python create_project.py MyProject` (note that your command to execute python scrips might be different). This will create a folder named `MyProject` with a `main.cpp` file that contains the skeleton of a sky_engine project. This is what you will find inside:
+
 ```
-#include "SDL_sky.cpp"
+#define INLUDE_IMGUI
+#include "../Engine/SDL_sky.cpp"
 
-// SkyInit runs before the first game loop iteration when the engine is first initialized.
-// Use this to initialize any systems code you might need.
-static void SkyInit() {
-    return;
+void Init(
+    int* w, int* h, 
+    float* width_in_world_space, 
+    bool* fullscreen,
+    fColor* clear_color
+) {
+    *w = 1280;
+    *h = 720;
+    *width_in_world_space = 10.f;
+    *fullscreen = false;
+    *clear_color = {0.0f, 0.0f, 0.0f, 1.0f};
 }
 
-// Start runs during the first iteration of the game loop. 
-// Use this to initialize any in-game systems.
-static void Start(GameState* game_state, KeyboardState* keyboard_state) {
-    return;
+void Awake(GameMemory* gm) {
+
 }
 
-// Update runs during every game loop iteration.
-// Treat this as the body of your game loop.
-static void Update(GameState* game_state, KeyboardState* keyboard_state) {
-    return;
+void Start(GameState* gs, KeyboardState* ks) {
+
+}
+
+void Update(GameState* gs, KeyboardState* ks, double dt) {
+
+}
+
+void UserFree() {
+
 }
 ```
 
-Note that all methods can be left empty with no issues.
+Note that all functions can be left empty with no issues. Below is a short description of each function:
 
-### What is GameState?
+#### Init:
+Init gets called at the start of the program execution, before the window even gets set up. It is used to set up the initial parameters for the game.
 
-`GameState` is a struct that contains a void pointer to the game memory. It is advised that you define your own struct that contains useful information that you need for your game to run, and that needs to persist between frames. You can initialize that memory in the `Start` function.
+Example usage: If you need a launcher for your game, you can call it here, and block the game execution until the game is launched.
 
-**An example of a game state struct is shown below:**
-```
-// This is our user-defined state struct.
-struct TilemapState {
-    // Contains a pointer to an array of 32-bit integers.
-    uint32_t tiles[256 * 144];
-};
-```
+#### Awake:
+Awake is called once the setup is complete, but before the update loop starts. 
 
-Now in order for us to use the TilemapState, we need to cast the GameState struct to it:
-```
-static void Start(GameState* game_state) {
-    TilemapState* tilemap_state = (TilemapState*) game_state;
-    ...
-    // Manipulate our tilemap state in some way here.
-    ...
-    return;
-}
-```
+#### Start:
+Start is called during the first run of the update loop. It is identical to the Update function, except it does not provide a `dt` delta time parameter, because there is no delta time yet, since we are on the first frame. However, it does provide a `ks` keyboard state and a `gs` game state variables. 
+
+##### GameState:
+GameState is a struct that wraps a void pointer, that can be used to pass information between frames or between the calls to Start and Update functions without introducing global state
+
+#### Update:
+Update is the main update loop function of the game. You are provided with a GameState, a KeyboardState, and the delta time for the frame.
+
+#### UserFree:
+This function is called after the execution of the update loop is interrupted, and should be used for any deallocations that has been made by the user in either the Init, Awake, or Start functions.
 
 ### Drawing to the screen:
 
